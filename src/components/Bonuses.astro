@@ -1,0 +1,40 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { SHOW_RETROBONUS } from '../config';
+const tiers = [
+  ['20 000 – 49 999 ₴', '5%'],
+  ['50 000 – 99 999 ₴', '6%'],
+  ['100 000 – 149 999 ₴', '7%'],
+  ['150 000 – 199 999 ₴', '8%'],
+  ['200 000 – 249 999 ₴', '9%'],
+  ['250 000 – 299 999 ₴', '10%'],
+];
+---
+<section id="bonusy" class="bg-paper-2">
+  <div class="w sec-lg">
+    <div class:list={['grid grid-cols-1 gap-12 lg:gap-20 items-start', SHOW_RETROBONUS && 'lg:grid-cols-2']}>
+      <div>
+        <Eyebrow>Акції та бонуси</Eyebrow>
+        <h2 class="h2">Більше продаєте —<br />більше отримуєте</h2>
+        <p class="text-[16px] leading-[1.75] text-muted mt-7 mb-0">Щомісяця — акції на хіти продажів, синхронізовані з національними мережами. Актуальні ціни завжди в онлайн-прайсі, про старт акції повідомляє менеджер.</p>
+      </div>
+      {SHOW_RETROBONUS && (
+        <div class="bg-white rounded-[24px] py-8 px-6 sm:py-9 sm:px-10">
+          <table class="w-full border-collapse text-[15px]">
+            <caption class="text-left text-[12px] tracking-[0.18em] uppercase text-muted-2 mb-3">Ретробонус за обсяг на місяць</caption>
+            <thead class="sr-only"><tr><th scope="col">Обсяг закупівель за місяць</th><th scope="col">Ретробонус</th></tr></thead>
+            <tbody>
+              {tiers.map(([range, pct], i) => (
+                <tr class="border-t border-line-3">
+                  <td class="py-3 whitespace-nowrap">{range}</td>
+                  <td class:list={['py-3 text-right text-[18px]', i === tiers.length - 1 ? 'font-semibold text-green-text' : 'font-light']}>{pct}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="text-[13px] text-muted-2 mt-4 mb-0">Нараховується наприкінці місяця — на баланс або на виплату.</p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

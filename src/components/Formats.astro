@@ -1,0 +1,34 @@
+---
+import Eyebrow from './Eyebrow.astro';
+---
+<section id="formaty">
+  <div class="w sec-xl">
+    <Eyebrow>Формати</Eyebrow>
+    <h2 class="h2">Два формати співпраці</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10 lg:mt-12">
+      <article class="bg-ink text-white rounded-[28px] py-10 px-6 sm:px-10 lg:py-12 lg:px-11 flex flex-col gap-7">
+        <div class="flex justify-between items-baseline gap-4">
+          <h3 class="m-0 text-[30px] lg:text-[32px] font-light">Дропшипінг</h3>
+          <span class="text-[11px] tracking-[0.2em] uppercase text-lime">основний</span>
+        </div>
+        <ul class="list-none m-0 p-0 flex flex-col text-[16px] text-white/75 font-light [&>li]:py-[14px] [&>li]:border-t [&>li]:border-white/12 [&>li:last-child]:border-b">
+          <li>Без закупівлі наперед і власного складу</li>
+          <li>Ми пакуємо й відправляємо</li>
+          <li>Націнка 50% між дроп-ціною і РРЦ</li>
+          <li>ФОП або ТОВ, договір — за запитом</li>
+        </ul>
+        <a href="#z" class="btn btn-lime self-start" data-intent="drop" data-format="drop">Стати дроп-партнером</a>
+      </article>
+      <article class="bg-white border border-line rounded-[28px] py-10 px-6 sm:px-10 lg:py-12 lg:px-11 flex flex-col gap-7">
+        <h3 class="m-0 text-[30px] lg:text-[32px] font-light">Опт</h3>
+        <ul class="lines list-none m-0 p-0 flex flex-col text-[16px] text-muted">
+          <li>Мінімальне замовлення — 5 000 ₴</li>
+          <li>Ціни такі ж, як у дропі</li>
+          <li>Ретробонуси від обсягу закупівель</li>
+          <li>Реалізація — індивідуально, за запитом</li>
+        </ul>
+        <a href="#z" class="btn btn-outline-dark self-start" data-intent="wholesale" data-format="opt">Запитати оптові умови</a>
+      </article>
+    </div>
+  </div>
+</section>
