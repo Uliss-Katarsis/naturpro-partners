@@ -1,0 +1,37 @@
+---
+import Eyebrow from './Eyebrow.astro';
+const steps = [
+  { when: 'Будь-коли', what: 'Покупець оформлює замовлення у вашому магазині' },
+  { when: 'До 16:00', what: 'Передаєте замовлення нам у будній день' },
+  { when: 'Наступного дня', what: 'Комплектуємо й відправляємо зі складу в Дніпрі' },
+];
+const modes = [
+  { t: 'За нашою ТТН', d: 'Оформлюємо відправлення й передаємо посилку вашому покупцю.' },
+  { t: 'За ТТН партнера', d: 'Ви створюєте накладну, ми комплектуємо й відправляємо.' },
+  { t: 'Накладений платіж від нас', d: 'Відправляємо з післяплатою від імені NATURPRO.' },
+];
+---
+<section id="v" class="bg-white">
+  <div class="w sec-lg">
+    <Eyebrow>Відправка</Eyebrow>
+    <h2 class="h2">Ви приймаєте замовлення —<br class="hidden sm:block" /> ми відправляємо</h2>
+    <ol class="list-none p-0 mb-0 grid grid-cols-1 md:grid-cols-3 mt-12 lg:mt-14 gap-y-10 border-t border-ink">
+      {steps.map((s) => (
+        <li class="pt-6 pr-7">
+          <span class="dot block -mt-7 mb-5" aria-hidden="true"></span>
+          <div class="text-[13px] tracking-[0.18em] uppercase text-green-text">{s.when}</div>
+          <div class="text-[18px] mt-2">{s.what}</div>
+        </li>
+      ))}
+    </ol>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-7 border-t border-line mt-14 lg:mt-16">
+      {modes.map((m) => (
+        <div>
+          <h3 class="m-0 text-[18px] font-medium">{m.t}</h3>
+          <p class="m-0 text-[15px] text-muted mt-2 leading-[1.6]">{m.d}</p>
+        </div>
+      ))}
+    </div>
+    <p class="text-[14px] text-muted-2 mt-2 mb-0">Доставку оплачує покупець. Якщо повернення сталося з нашої вини — зворотна доставка за наш рахунок.</p>
+  </div>
+</section>

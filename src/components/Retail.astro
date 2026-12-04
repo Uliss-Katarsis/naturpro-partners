@@ -1,0 +1,14 @@
+---
+import Eyebrow from './Eyebrow.astro';
+// Мережі — тільки текстом, без логотипів (немає письмової згоди)
+const chains = ['EVA', 'MAKEUP', 'Watsons', 'Varus', 'Prostor', 'Brocard', 'Аптека 911'];
+---
+<section class="bg-white border-y border-line-2" aria-labelledby="retail-title">
+  <div class="w py-16 lg:py-20 text-center">
+    <h2 id="retail-title" class="m-0 font-[inherit]"><Eyebrow>Де нас купують</Eyebrow></h2>
+    <ul class="list-none p-0 flex flex-wrap justify-center gap-x-8 gap-y-3 lg:gap-x-11 lg:gap-y-4 mt-9 mb-0 text-[22px] lg:text-[26px] font-light tracking-[0.06em] text-ink">
+      {chains.map((c) => <li>{c}</li>)}
+    </ul>
+    <p class="text-[14px] text-muted-2 mt-7 mb-0">Також на Rozetka, Prom і Epicentr. Покупцям не треба пояснювати, що це за косметика.</p>
+  </div>
+</section>

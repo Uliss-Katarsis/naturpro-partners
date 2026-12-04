@@ -1,0 +1,42 @@
+---
+import Eyebrow from './Eyebrow.astro';
+const stats = [
+  { value: '0 ₴', label: 'на старт' },
+  { value: 'до 16:00', label: 'відправка наступного дня' },
+  { value: 'кожні 2 год', label: 'оновлення цін і залишків' },
+  { value: 'щотижня', label: 'виплати партнерам' },
+];
+---
+<section id="hero" class="bg-ink text-white">
+  <div class="w pt-16 pb-16 lg:pt-[112px] lg:pb-[96px]">
+    <div class="flex flex-wrap gap-12 lg:gap-16 items-center justify-between">
+      <div class="flex-[1_1_560px] min-w-0">
+        <Eyebrow dark>Дропшипінг · Опт · Від виробника</Eyebrow>
+        <h1 class="text-[38px] sm:text-[48px] lg:text-[64px] leading-[1.06] font-light tracking-[-0.02em] my-6 lg:my-7">
+          Косметика, яку вже шукають покупці. <span class="font-semibold text-lime">Націнка 50%</span> на весь асортимент
+        </h1>
+        <p class="text-[17px] lg:text-[18px] leading-[1.65] text-white/68 max-w-[560px] mt-0 mb-10 font-light">
+          Шість брендів NATURPRO з полиць EVA, MAKEUP і Watsons. Без депозиту й мінімальних обсягів. Замовлення до 16:00 — відправка наступного робочого дня.
+        </p>
+        <div class="flex flex-wrap gap-[14px]">
+          <a href="#z" class="btn btn-lime" data-intent="hero">Стати партнером</a>
+          <a href="#z" class="btn btn-outline-light" data-intent="price">Отримати прайс</a>
+        </div>
+      </div>
+      <div class="flex-[0_1_360px] flex justify-center w-full lg:w-auto">
+        <div class="w-[260px] h-[260px] lg:w-[340px] lg:h-[340px] rounded-full border border-lime/55 flex flex-col items-center justify-center box-border">
+          <div class="text-[80px] lg:text-[104px] font-extralight leading-none text-white">50<span class="text-lime">%</span></div>
+          <div class="text-[12px] tracking-[0.22em] uppercase text-white/60 mt-[14px]">націнка на кожен SKU</div>
+        </div>
+      </div>
+    </div>
+    <dl class="grid grid-cols-2 lg:grid-cols-4 mt-16 lg:mt-[96px] border-t border-white/14">
+      {stats.map((s) => (
+        <div class="pt-6 lg:pt-7 pr-4 lg:pr-6 flex flex-col-reverse">
+          <dt class="text-[13px] text-white/60 mt-1.5">{s.label}</dt>
+          <dd class="m-0 text-[24px] lg:text-[30px] font-light">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@import "@fontsource/noto-sans/200.css";
+@import "@fontsource/noto-sans/300.css";
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/500.css";
+@import "@fontsource/noto-sans/600.css";
+@import "@fontsource/noto-sans/700.css";
+@import "@fontsource/noto-sans/800.css";
+
+/* Фірмові токени (див. CLAUDE.md → Дизайн) */
+@theme {
+  --font-sans: "Noto Sans", system-ui, sans-serif;
+
+  --color-ink: #111111;
+  --color-ink-2: #0a0a0a;
+  --color-paper: #f8faf5;
+  --color-paper-2: #f4f8ea;
+  --color-lime: #98c83a;
+  --color-green-text: #4a7310;
+  --color-green-hover: #2f4a08;
+  --color-green-logo: #6e9b23;
+  --color-muted: #475569;
+  --color-muted-2: #64748b;
+  --color-slate: #334155;
+  --color-line: #e1e6da;
+  --color-line-2: #e8ece3;
+  --color-line-3: #eef1ea;
+  --color-line-4: #d5dccd;
+  --color-mist: #c9d7b5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: normal; /* як у макеті */
+  }
+  a { color: var(--color-green-text); }
+  a:hover { color: var(--color-green-hover); }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+  /* Відступ під якорі, щоб заголовок не прилипав до краю */
+  section[id] { scroll-margin-top: 0; }
+}
+
+@layer components {
+  /* Контейнер: 1200px, поля 32px на десктопі */
+  .w {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+  @media (min-width: 768px) {
+    .w { padding: 0 32px; }
+  }
+
+  /* Мітка розділу: UPPERCASE 12px, .22em, з лаймовою точкою */
+  .eb {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-lime);
+    flex: none;
+  }
+
+  .h2 {
+    font-size: 32px;
+    line-height: 1.12;
+    font-weight: 300;
+    letter-spacing: -.01em;
+    margin: 20px 0 0;
+    color: var(--color-ink);
+  }
+  @media (min-width: 1024px) {
+    .h2 { font-size: 44px; }
+  }
+
+  /* Кнопка-«таблетка» */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 30px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .btn-lime { background: var(--color-lime); color: var(--color-ink); }
+  .btn-lime:hover { background: #a9d64f; color: var(--color-ink); }
+  .btn-outline-dark { border: 1px solid var(--color-ink); color: var(--color-ink); }
+  .btn-outline-dark:hover { background: var(--color-ink); color: #fff; }
+  .btn-outline-light { border: 1px solid rgba(255,255,255,.32); color: #fff; }
+  .btn-outline-light:hover { border-color: #fff; color: #fff; }
+
+  /* Вертикальні відступи секцій: 128/112 на десктопі, менше на телефоні */
+  .sec-xl { padding-top: 72px; padding-bottom: 64px; }
+  .sec-lg { padding-top: 64px; padding-bottom: 64px; }
+  @media (min-width: 1024px) {
+    .sec-xl { padding-top: 128px; padding-bottom: 112px; }
+    .sec-lg { padding-top: 112px; padding-bottom: 112px; }
+  }
+
+  /* Тонкий список з лініями */
+  .lines > * { padding: 14px 0; border-top: 1px solid var(--color-line); }
+  .lines > *:last-child { border-bottom: 1px solid var(--color-line); }
+}

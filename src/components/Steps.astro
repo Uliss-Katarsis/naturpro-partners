@@ -1,0 +1,24 @@
+---
+import Eyebrow from './Eyebrow.astro';
+const steps = [
+  { t: 'Залиште заявку', d: 'Посилання на магазин і формат роботи.' },
+  { t: 'Розмова з менеджером', d: 'За 30–60 хвилин у робочий час: прайс та умови.' },
+  { t: 'Підключіть вивантаження', d: 'Товари з фото й описами — у вашому магазині.' },
+  { t: 'Приймайте замовлення', d: 'Пакування й відправку беремо на себе.' },
+];
+---
+<section id="start">
+  <div class="w sec-xl">
+    <Eyebrow>Як почати</Eyebrow>
+    <h2 class="h2">Чотири кроки до першого замовлення</h2>
+    <ol class="list-none p-0 mb-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12 lg:mt-14">
+      {steps.map((s, i) => (
+        <li>
+          <div class="text-[56px] lg:text-[64px] font-extralight text-green-logo leading-none" aria-hidden="true">{i + 1}</div>
+          <h3 class="m-0 text-[18px] font-medium mt-5"><span class="sr-only">Крок {i + 1}. </span>{s.t}</h3>
+          <p class="m-0 text-[15px] text-muted mt-2 leading-[1.6]">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

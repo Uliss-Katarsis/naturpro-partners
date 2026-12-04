@@ -1,0 +1,6 @@
+---
+// Мітка розділу з лаймовою точкою
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<span class:list={['eb', dark ? 'text-mist' : 'text-green-text']}><span class="dot" aria-hidden="true"></span><slot /></span>

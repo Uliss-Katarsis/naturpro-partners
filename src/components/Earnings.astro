@@ -1,0 +1,86 @@
+---
+import Eyebrow from './Eyebrow.astro';
+const rows = [
+  { name: 'BEAUTYDERM · Набір SKIN FICTION', drop: '599,33 ₴', rrc: '899 ₴', profit: '+299,67 ₴' },
+  { name: 'HAIR TREND · Комплекс Stay Rooted «Pro Root»', drop: '1 078,67 ₴', rrc: '1 618 ₴', profit: '+539,33 ₴' },
+  { name: 'TOY · Shine бальзам з церамідами, 750 мл', drop: '462,50 ₴', rrc: '694 ₴', profit: '+231,50 ₴' },
+];
+---
+<section id="zarobitok" class="bg-white">
+  <div class="w sec-lg">
+    <Eyebrow>Заробіток</Eyebrow>
+    <h2 class="h2">Скільки ви заробляєте з одного продажу</h2>
+
+    <!-- Телефон: список замість широкої таблиці -->
+    <ul class="md:hidden list-none p-0 mt-10 mb-0 border-b border-line">
+      {rows.map((r) => (
+        <li class="py-5 border-t border-line">
+          <div class="text-[16px]">{r.name}</div>
+          <div class="flex justify-between items-baseline gap-4 mt-2 text-[14px] text-muted">
+            <span>Дроп {r.drop} → РРЦ {r.rrc}</span>
+            <span class="text-[22px] font-light text-ink whitespace-nowrap">{r.profit}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="hidden md:block overflow-x-auto mt-10 lg:mt-12">
+      <table class="w-full min-w-[680px] border-collapse text-[16px]">
+        <thead>
+          <tr class="text-left text-[12px] tracking-[0.18em] uppercase text-muted-2">
+            <th scope="col" class="pb-[18px] font-medium">Товар</th>
+            <th scope="col" class="pb-[18px] font-medium">Дроп-ціна</th>
+            <th scope="col" class="pb-[18px] font-medium">РРЦ</th>
+            <th scope="col" class="pb-[18px] font-medium text-right">Ваш заробіток</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class="border-t border-line last:border-b">
+              <td class="py-6">{r.name}</td>
+              <td class="py-6 text-muted">{r.drop}</td>
+              <td class="py-6 text-muted">{r.rrc}</td>
+              <td class="py-6 text-right text-[24px] font-light whitespace-nowrap">{r.profit}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <form id="calc" class="flex flex-wrap gap-x-6 gap-y-4 items-center mt-10 p-6 lg:py-7 lg:px-8 bg-paper-2 rounded-[20px]" onsubmit="return false">
+      <span class="text-[15px] font-medium w-full sm:w-auto">Порахуйте свій дохід</span>
+      <label class="flex gap-2.5 items-center text-[14px] text-muted">
+        Замовлень на день
+        <input id="calc-orders" type="number" inputmode="numeric" min="0" step="1" value="5"
+          class="w-[100px] min-h-[44px] border border-line-4 rounded-full px-[14px] bg-white text-ink text-[16px]" />
+      </label>
+      <label class="flex gap-2.5 items-center text-[14px] text-muted">
+        Середній чек, ₴
+        <input id="calc-check" type="number" inputmode="numeric" min="0" step="10" value="700"
+          class="w-[124px] min-h-[44px] border border-line-4 rounded-full px-[14px] bg-white text-ink text-[16px]" />
+      </label>
+      <p class="m-0 sm:ml-auto text-[15px] text-muted" aria-live="polite">
+        Ваш дохід ≈ <output id="calc-result" for="calc-orders calc-check" class="text-[28px] font-light text-ink">35 000 ₴</output> / міс
+        <span class="block text-[12px] text-muted-2 sm:text-right">орієнтовно</span>
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Дохід/міс = замовлень на день × середній чек × 1/3 × 30, округлення до сотень
+  const orders = document.getElementById('calc-orders') as HTMLInputElement | null;
+  const check = document.getElementById('calc-check') as HTMLInputElement | null;
+  const out = document.getElementById('calc-result');
+  const fmt = new Intl.NumberFormat('uk-UA');
+  function update() {
+    if (!orders || !check || !out) return;
+    const o = Math.max(0, Number(orders.value) || 0);
+    const c = Math.max(0, Number(check.value) || 0);
+    const income = Math.round((o * c * 30) / 3 / 100) * 100;
+    out.textContent = `${fmt.format(income)} ₴`;
+  }
+  orders?.addEventListener('input', update);
+  check?.addEventListener('input', update);
+  update();
+</script>

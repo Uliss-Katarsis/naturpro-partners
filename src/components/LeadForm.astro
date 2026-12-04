@@ -1,0 +1,58 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { MANAGER } from '../config';
+const field = 'flex flex-col gap-2 text-[12px] tracking-[0.16em] uppercase text-white/60';
+const input = 'min-h-[48px] bg-transparent border-0 border-b border-white/30 text-white text-[17px] normal-case tracking-normal p-0 rounded-none focus:border-lime focus:outline-none focus-visible:outline-2 focus-visible:outline-lime';
+const formats = [
+  { value: 'drop', label: 'Дропшипінг', checked: true },
+  { value: 'opt', label: 'Опт' },
+  { value: 'undecided', label: 'Ще не визначився' },
+];
+---
+<section id="z" class="bg-ink text-white">
+  <div class="w py-20 lg:py-32">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+      <div>
+        <Eyebrow dark>Заявка</Eyebrow>
+        <h2 class="text-[38px] lg:text-[52px] leading-[1.08] font-light tracking-[-0.02em] mt-6 mb-7">Станьте партнером <span class="font-semibold text-lime">NATURPRO</span></h2>
+        <p class="text-[17px] leading-[1.7] text-white/68 mt-0 mb-10 font-light">Менеджер зв’яжеться протягом 30–60 хвилин у робочий час, надішле прайс і допоможе з першими кроками.</p>
+        <div class="text-[14px] leading-[1.9] text-white/60">
+          Менеджер {MANAGER.name}<br />
+          <a href={MANAGER.phoneHref} class="text-[20px] text-white font-light no-underline hover:text-lime">{MANAGER.phone}</a><br />
+          Telegram · Viber
+        </div>
+      </div>
+
+      <!-- Відправка форми (Apps Script, UTM, антиспам) — задача №3 -->
+      <form id="lead-form" class="flex flex-col gap-[22px]" novalidate>
+        <label class={field}>Ім’я*<input class={input} type="text" name="name" autocomplete="given-name" required /></label>
+        <label class={field}>Телефон*<input class={input} type="tel" name="phone" autocomplete="tel" inputmode="tel" required /></label>
+        <label class={field}>Telegram або Viber<input class={input} type="text" name="messenger" /></label>
+        <label class={field}>Магазин, Instagram або маркетплейс<input class={input} type="text" name="shop" inputmode="url" /></label>
+        <fieldset class="border-0 p-0 mt-2 mx-0 mb-0 flex flex-wrap gap-2.5">
+          <legend class="text-[12px] tracking-[0.16em] uppercase text-white/60 mb-3">Формат</legend>
+          {formats.map((f) => (
+            <label class="flex items-center gap-2 min-h-[44px] px-[18px] border border-white/30 rounded-full text-[14px] cursor-pointer has-[:checked]:border-lime has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-lime has-[:focus-visible]:outline-offset-2">
+              <input type="radio" name="format" value={f.value} checked={f.checked} class="accent-lime" /> {f.label}
+            </label>
+          ))}
+        </fieldset>
+        <button type="submit" class="min-h-[56px] mt-3 border-0 rounded-full bg-lime text-ink text-[16px] font-semibold cursor-pointer hover:bg-[#a9d64f]">Стати партнером</button>
+        <p id="lead-status" class="m-0 text-[15px] text-white/80 empty:hidden" role="status" aria-live="polite"></p>
+        <p class="m-0 text-[12px] text-white/50">Натискаючи кнопку, ви погоджуєтеся з <a href="/privacy" class="text-white/70 underline hover:text-white">політикою конфіденційності</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { MANAGER } from '../config';
+  // Тимчасово: форма ще не підключена до таблиці й Telegram (задача №3).
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  const status = document.getElementById('lead-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (status) status.textContent = `Форма незабаром запрацює. Поки що напишіть менеджеру: ${MANAGER.phone} (Telegram, Viber).`;
+  });
+</script>

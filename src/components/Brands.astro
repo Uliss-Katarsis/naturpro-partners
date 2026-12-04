@@ -1,0 +1,32 @@
+---
+import Eyebrow from './Eyebrow.astro';
+// Порядок брендів фіксований (CLAUDE.md). Фото пакшотів додаються в задачі №2.
+const brands = [
+  { name: 'Hair Trend', d: 'Професійний догляд за волоссям удома: формули для шкіри голови й коренів, європейська сировина.', meta: '8 SKU · хіт Be Moist «Bao Tein» — 439,90 ₴', shops: 'EVA · MAKEUP · Brocard · Varus · Аптека 911' },
+  { name: 'EON', d: 'Парфумовані гелі для душу за чотирма стихіями, 750 мл. Веганські формули, медитація за QR-кодом.', meta: '7 SKU · хіт Lava energy 3 в 1 — 349 ₴', shops: 'EVA · MAKEUP · Prostor · Varus · Watsons' },
+  { name: 'Hair Trend Barber', d: 'Чоловічий догляд за волоссям, бородою й тілом з преміальними ароматами.', meta: '13 SKU · хіт спрей з морською сіллю — 399 ₴', shops: 'EVA · MAKEUP · Watsons' },
+  { name: 'TOY Professional', d: 'Система з шести ліній для салонів і домашнього догляду, розроблена за участю фармацевтів.', meta: '16 SKU · хіт Balance шампунь — 470 ₴', shops: 'EVA · MAKEUP' },
+  { name: 'Resonne', d: 'Парфумований догляд за тілом з нішевими ароматами — для дому, готелів і салонів.', meta: '8 SKU · хіт Sandalwood Stillness — 669 ₴', shops: 'MAKEUP' },
+  { name: 'BEAUTYDERM', d: 'Догляд за обличчям: чисті формули без стоп-компонентів, лізат калусу конопель.', meta: '2 набори, скоро +27 позицій · хіт SKIN FICTION — 899 ₴', shops: 'EVA · MAKEUP' },
+];
+---
+<section id="b">
+  <div class="w sec-xl">
+    <div class="flex flex-wrap justify-between items-end gap-6 mb-10 lg:mb-14">
+      <div>
+        <Eyebrow>Бренди</Eyebrow>
+        <h2 class="h2">Шість брендів, які покупці<br class="hidden sm:block" /> вже бачили на полицях</h2>
+      </div>
+      <p class="text-[15px] text-muted m-0">≈ 60–70 SKU для дропу · нові серії щомісяця</p>
+    </div>
+    <ul class="list-none m-0 p-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-[24px] overflow-hidden">
+      {brands.map((b) => (
+        <li class="bg-white py-8 px-6 lg:py-10 lg:px-9 flex flex-col gap-[14px]">
+          <h3 class="m-0 text-[28px] lg:text-[30px] font-light tracking-[0.01em]">{b.name}</h3>
+          <p class="m-0 text-[15px] leading-[1.65] text-muted">{b.d}</p>
+          <p class="m-0 text-[13px] leading-[1.8] text-muted-2 border-t border-line-3 pt-[14px]">{b.meta}<br />{b.shops}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
