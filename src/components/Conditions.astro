@@ -20,7 +20,7 @@ const items = [
       <ol class="flex-[2_1_560px] min-w-0 list-none m-0 p-0 border-b border-line">
         {items.map((it, i) => (
           <li class="grid grid-cols-[44px_1fr] lg:grid-cols-[56px_1fr] gap-4 lg:gap-5 py-[26px] border-t border-line">
-            <span class="text-[13px] text-green-logo font-semibold">{String(i + 1).padStart(2, '0')}</span>
+            <span class="text-[13px] text-green-text font-semibold">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3 class="m-0 text-[19px] lg:text-[20px] font-medium">{it.t}</h3>
               <p class="m-0 text-[15px] text-muted mt-1.5 leading-[1.6]">{it.d}</p>
