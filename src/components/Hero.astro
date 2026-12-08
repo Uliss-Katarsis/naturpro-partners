@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import Eyebrow from './Eyebrow.astro';
+import allBrands from '../assets/hero/all-brands.png';
 const stats = [
   { value: '0 ₴', label: 'на старт' },
   { value: 'до 16:00', label: 'відправка наступного дня' },
@@ -30,7 +32,19 @@ const stats = [
         </div>
       </div>
     </div>
-    <dl class="grid grid-cols-2 lg:grid-cols-4 mt-16 lg:mt-[96px] border-t border-white/14">
+    <div class="mt-14 lg:mt-[80px] -mx-5 sm:mx-0 overflow-hidden">
+      <Picture
+        src={allBrands}
+        alt="Продукція шести брендів NATURPRO: EON, Hair Trend, TOY Professional, Resonne, Hair Trend Barber, BEAUTYDERM"
+        widths={[800, 1200, 1600, 2400]}
+        sizes="(min-width: 1280px) 1200px, 100vw"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+        class="block h-[150px] sm:h-auto w-full object-cover object-center"
+      />
+    </div>
+    <dl class="grid grid-cols-2 lg:grid-cols-4 mt-12 lg:mt-[72px] border-t border-white/14">
       {stats.map((s) => (
         <div class="pt-6 lg:pt-7 pr-4 lg:pr-6 flex flex-col-reverse">
           <dt class="text-[13px] text-white/60 mt-1.5">{s.label}</dt>
