@@ -76,6 +76,32 @@ function doGet() {
   return ContentService.createTextOutput('OK');
 }
 
+/**
+ * Находит chat_id автоматически. Перед запуском: впишите TELEGRAM_BOT_TOKEN
+ * в «Свойства скрипта» и напишите боту (или в группу с ботом) любое сообщение.
+ * Скрипт сохранит в TELEGRAM_CHAT_ID чат, из которого пришло ПОСЛЕДНЕЕ сообщение.
+ */
+function findChatId() {
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty('TELEGRAM_BOT_TOKEN');
+  if (!token) throw new Error('Спочатку впишіть TELEGRAM_BOT_TOKEN у «Свойства скрипта».');
+  var res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates', { muteHttpExceptions: true });
+  var body = JSON.parse(res.getContentText());
+  if (!body.ok) throw new Error('Telegram відповів помилкою: ' + body.description + '. Перевірте токен.');
+  var chats = [];
+  body.result.forEach(function (u) {
+    var m = u.message || u.channel_post || u.my_chat_member || {};
+    if (m.chat) chats.push(m.chat);
+  });
+  if (!chats.length) throw new Error('Повідомлень не знайдено. Напишіть боту будь-яке повідомлення й запустіть ще раз.');
+  chats.forEach(function (c) {
+    console.log('Чат: ' + (c.title || [c.first_name, c.last_name].join(' ').trim()) + ' → ' + c.id);
+  });
+  var last = chats[chats.length - 1];
+  props.setProperty('TELEGRAM_CHAT_ID', String(last.id));
+  console.log('✅ Збережено TELEGRAM_CHAT_ID = ' + last.id + ' (' + (last.title || last.first_name) + ')');
+}
+
 /** Запустите вручную в редакторе, чтобы дать доступы и проверить таблицу и Telegram. */
 function testSetup() {
   saveRow_({
