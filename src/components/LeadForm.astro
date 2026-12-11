@@ -55,9 +55,9 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
-  import { MANAGER } from '../config';
+  import { MANAGER, FORM_ENDPOINT } from '../config';
 
-  const ENDPOINT = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
+  const ENDPOINT = FORM_ENDPOINT;
   const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
   const STORE = 'np_attribution';
   const OK_TEXT = 'Дякуємо! Менеджер зв’яжеться з вами протягом 30–60 хвилин у робочий час.';
@@ -136,7 +136,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     show('Надсилаємо…', '');
 
     try {
-      if (!ENDPOINT) throw new Error('PUBLIC_FORM_ENDPOINT не задано');
+      if (!ENDPOINT) throw new Error('Не задано адресу форми (FORM_ENDPOINT)');
       // text/plain — щоб браузер не робив CORS-preflight, який Apps Script не підтримує.
       const res = await fetch(ENDPOINT, {
         method: 'POST',
