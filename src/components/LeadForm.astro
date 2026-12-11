@@ -8,6 +8,8 @@ const formats = [
   { value: 'opt', label: 'Опт' },
   { value: 'undecided', label: 'Ще не визначився' },
 ];
+const hidden = ['intent', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'referrer', 'page_url', 'submitted_at'];
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <section id="z" class="bg-ink text-white">
   <div class="w py-20 lg:py-32">
@@ -23,8 +25,12 @@ const formats = [
         </div>
       </div>
 
-      <!-- Відправка форми (Apps Script, UTM, антиспам) — задача №3 -->
       <form id="lead-form" class="flex flex-col gap-[22px]" novalidate>
+        {hidden.map((n) => <input type="hidden" name={n} />)}
+        <!-- Honeypot: приховане від людей поле; якщо заповнене — це бот -->
+        <div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+          <label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
         <label class={field}>Ім’я*<input class={input} type="text" name="name" autocomplete="given-name" required /></label>
         <label class={field}>Телефон*<input class={input} type="tel" name="phone" autocomplete="tel" inputmode="tel" required /></label>
         <label class={field}>Telegram або Viber<input class={input} type="text" name="messenger" /></label>
@@ -37,22 +43,121 @@ const formats = [
             </label>
           ))}
         </fieldset>
-        <button type="submit" class="min-h-[56px] mt-3 border-0 rounded-full bg-lime text-ink text-[16px] font-semibold cursor-pointer hover:bg-[#a9d64f]">Стати партнером</button>
-        <p id="lead-status" class="m-0 text-[15px] text-white/80 empty:hidden" role="status" aria-live="polite"></p>
+        {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="dark" data-language="uk"></div>}
+        <button type="submit" class="min-h-[56px] mt-3 border-0 rounded-full bg-lime text-ink text-[16px] font-semibold cursor-pointer hover:bg-[#a9d64f] disabled:opacity-60 disabled:cursor-wait">Стати партнером</button>
+        <p id="lead-status" class="m-0 text-[16px] leading-[1.6] empty:hidden data-[state=ok]:text-lime data-[state=error]:text-[#ffb4a8]" role="status" aria-live="polite"></p>
         <p class="m-0 text-[12px] text-white/50">Натискаючи кнопку, ви погоджуєтеся з <a href="/privacy" class="text-white/70 underline hover:text-white">політикою конфіденційності</a>.</p>
       </form>
     </div>
   </div>
 </section>
 
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
 <script>
-  import { MANAGER } from '../config';
-  // Тимчасово: форма ще не підключена до таблиці й Telegram (задача №3).
+  import { MANAGER, FORM_ENDPOINT } from '../config';
+
+  const ENDPOINT = FORM_ENDPOINT;
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
+  const STORE = 'np_attribution';
+  const OK_TEXT = 'Дякуємо! Менеджер зв’яжеться з вами протягом 30–60 хвилин у робочий час.';
+  const ERR_TEXT = `Не вдалося надіслати заявку. Спробуйте ще раз або напишіть менеджеру: ${MANAGER.phone} (Telegram, Viber).`;
+
   const form = document.getElementById('lead-form') as HTMLFormElement | null;
-  const status = document.getElementById('lead-status');
-  form?.addEventListener('submit', (e) => {
+  const status = document.getElementById('lead-status') as HTMLElement | null;
+
+  // UTM і referrer запам’ятовуємо з першого входу в сесії, щоб не загубити їх після переходів по якорях.
+  function attribution(): Record<string, string> {
+    let saved: Record<string, string> | null = null;
+    try { saved = JSON.parse(sessionStorage.getItem(STORE) || 'null'); } catch {}
+    const params = new URLSearchParams(location.search);
+    const fresh = UTM_KEYS.some((k) => params.get(k));
+    if (saved && !fresh) return saved;
+    const data: Record<string, string> = { referrer: document.referrer || '' };
+    UTM_KEYS.forEach((k) => (data[k] = params.get(k) || ''));
+    try { sessionStorage.setItem(STORE, JSON.stringify(data)); } catch {}
+    return data;
+  }
+  const attr = attribution();
+
+  function setField(name: string, value: string) {
+    const el = form?.elements.namedItem(name);
+    if (el instanceof HTMLInputElement) el.value = value;
+  }
+
+  // Кнопки «Отримати прайс», «Запитати оптові умови» тощо: позначка intent і, де треба, формат.
+  document.querySelectorAll<HTMLElement>('a[href="#z"][data-intent]').forEach((a) =>
+    a.addEventListener('click', () => {
+      setField('intent', a.dataset.intent || '');
+      const fmt = a.dataset.format;
+      if (fmt && form) {
+        const radio = form.querySelector<HTMLInputElement>(`input[name="format"][value="${fmt}"]`);
+        if (radio) radio.checked = true;
+      }
+    }),
+  );
+
+  function show(text: string, state: 'ok' | 'error' | '') {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.state = state;
+  }
+
+  const nameEl = form?.elements.namedItem('name') as HTMLInputElement | null;
+  const phoneEl = form?.elements.namedItem('phone') as HTMLInputElement | null;
+
+  function validate(): boolean {
+    if (!nameEl || !phoneEl) return false;
+    nameEl.setCustomValidity(nameEl.value.trim() ? '' : 'Вкажіть, будь ласка, ім’я.');
+    const digits = phoneEl.value.replace(/\D/g, '');
+    phoneEl.setCustomValidity(
+      !phoneEl.value.trim() ? 'Вкажіть, будь ласка, телефон.'
+      : digits.length < 9 || digits.length > 15 ? 'Перевірте номер телефону, наприклад +380 67 123 45 67.'
+      : '',
+    );
+    return form!.reportValidity();
+  }
+  [nameEl, phoneEl].forEach((el) => el?.addEventListener('input', () => el.setCustomValidity('')));
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
-    if (status) status.textContent = `Форма незабаром запрацює. Поки що напишіть менеджеру: ${MANAGER.phone} (Telegram, Viber).`;
+    if (!validate()) return;
+
+    UTM_KEYS.forEach((k) => setField(k, attr[k] || ''));
+    setField('referrer', attr.referrer || '');
+    setField('page_url', location.href);
+    setField('submitted_at', new Date().toISOString());
+
+    const payload: Record<string, string> = {};
+    new FormData(form).forEach((v, k) => (payload[k === 'cf-turnstile-response' ? 'turnstile_token' : k] = String(v)));
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    show('Надсилаємо…', '');
+
+    try {
+      if (!ENDPOINT) throw new Error('Не задано адресу форми (FORM_ENDPOINT)');
+      // text/plain — щоб браузер не робив CORS-preflight, який Apps Script не підтримує.
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      const out = await res.json().catch(() => null);
+      if (!res.ok || !out?.ok) throw new Error(out?.error || `HTTP ${res.status}`);
+
+      form.reset();
+      setField('intent', '');
+      show(OK_TEXT, 'ok');
+      const w = window as any;
+      w.gtag?.('event', 'generate_lead', { form_format: payload.format, intent: payload.intent });
+      w.fbq?.('track', 'Lead');
+    } catch (err) {
+      console.error('Lead form:', err);
+      show(ERR_TEXT, 'error');
+    } finally {
+      if (button) button.disabled = false;
+      (window as any).turnstile?.reset?.();
+    }
   });
 </script>
