@@ -10,19 +10,37 @@ const faq = [
   { q: 'Які терміни придатності?', a: 'Виробляємо невеликими партіями — товар не залежується.' },
   { q: 'Як отримати фото й описи?', a: 'Менеджер відкриє доступ після заявки.' },
 ];
-// Акордеон <details> для мобільного — задача №4
+// Телефон: акордеон <details> (питання відкриваються по одному натисканню).
+// Від 768 px усі відповіді розгорнуті, як у макеті (скрипт нижче).
 ---
 <section id="q" class="bg-white">
   <div class="w sec-lg">
     <Eyebrow>Питання</Eyebrow>
     <h2 class="h2">Часті питання</h2>
-    <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-16 mt-10 lg:mt-12 mb-0 border-b border-line md:border-b-0">
+    <div class="faq grid grid-cols-1 md:grid-cols-2 gap-x-16 mt-10 lg:mt-12 border-b border-line md:border-b-0">
       {faq.map((f, i) => (
-        <div class:list={['py-6 border-t border-line', i >= faq.length - 2 && 'md:border-b']}>
-          <dt class="text-[17px] font-medium">{f.q}</dt>
-          <dd class="m-0 text-[15px] text-muted mt-2 leading-[1.6]">{f.a}</dd>
-        </div>
+        <details class:list={['group border-t border-line', i >= faq.length - 2 && 'md:border-b']}>
+          <summary class="flex items-start justify-between gap-4 min-h-[44px] py-5 md:py-6 md:pb-0 cursor-pointer list-none md:cursor-default [&::-webkit-details-marker]:hidden">
+            <span class="text-[17px] font-medium">{f.q}</span>
+            <span class="md:hidden relative flex-none w-4 h-4 mt-1.5 text-green-text" aria-hidden="true">
+              <span class="absolute left-0 top-[7px] w-4 h-px bg-current"></span>
+              <span class="absolute left-[7px] top-0 w-px h-4 bg-current transition-transform duration-200 group-open:rotate-90 group-open:opacity-0"></span>
+            </span>
+          </summary>
+          <p class="m-0 text-[15px] text-muted -mt-2 pb-6 md:mt-2 leading-[1.6]">{f.a}</p>
+        </details>
       ))}
-    </dl>
+    </div>
   </div>
 </section>
+
+<script>
+  // На планшеті й комп'ютері відповіді видно одразу; на телефоні — акордеон.
+  const items = document.querySelectorAll<HTMLDetailsElement>('.faq details');
+  const wide = window.matchMedia('(min-width: 768px)');
+  const sync = () => items.forEach((d) => (d.open = wide.matches));
+  sync();
+  wide.addEventListener('change', sync);
+  // На широкому екрані не даємо згорнути відповідь випадковим кліком.
+  items.forEach((d) => d.querySelector('summary')?.addEventListener('click', (e) => { if (wide.matches) e.preventDefault(); }));
+</script>
