@@ -34,13 +34,13 @@ var COLUMNS = [
   ['submitted_at', 'Час у браузері'],
 ];
 
-var FORMAT_LABELS = { drop: 'Дропшипінг', opt: 'Опт', undecided: 'Ще не визначився' };
+var FORMAT_LABELS = { drop: 'Дропшипінг', opt: 'Гурт', undecided: 'Ще не визначився' };
 var INTENT_LABELS = {
   hero: 'Стати партнером (перший екран)',
   price: 'Отримати прайс',
   content: 'Отримати доступ до контенту',
   drop: 'Стати дроп-партнером',
-  wholesale: 'Запитати оптові умови',
+  wholesale: 'Запитати гуртові умови',
   sticky: 'Кнопка внизу екрана (телефон)',
 };
 
