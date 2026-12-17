@@ -41,6 +41,7 @@ var INTENT_LABELS = {
   content: 'Отримати доступ до контенту',
   drop: 'Стати дроп-партнером',
   wholesale: 'Запитати гуртові умови',
+  sticky: 'Кнопка внизу екрана (телефон)',
 };
 
 function doPost(e) {
