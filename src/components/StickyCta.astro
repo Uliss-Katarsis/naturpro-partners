@@ -1,0 +1,22 @@
+---
+// Телефон і планшет до 768 px: кнопка «Стати партнером», закріплена внизу екрана.
+// Ховається, поки видно кнопки першого екрана (#hero-cta), форму #z або футер.
+---
+<div id="sticky-cta" class="md:hidden fixed inset-x-0 bottom-0 z-40 px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-paper/95 backdrop-blur border-t border-line transition-transform duration-300 translate-y-full data-[show=true]:translate-y-0" data-show="false" inert>
+  <a href="#z" class="btn btn-lime w-full" data-intent="sticky">Стати партнером</a>
+</div>
+
+<script>
+  const bar = document.getElementById('sticky-cta');
+  const targets = ['hero-cta', 'z'].map((id) => document.getElementById(id)).concat([document.querySelector('footer')]).filter(Boolean) as Element[];
+  if (bar && 'IntersectionObserver' in window) {
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      const show = visible.size === 0;
+      bar.dataset.show = String(show);
+      bar.toggleAttribute('inert', !show);
+    });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
