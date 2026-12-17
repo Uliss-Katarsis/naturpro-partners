@@ -1,4 +1,7 @@
 ---
-// Текстовий логотип (буде замінено на файл логотипа в задачі №2)
+// Затверджений логотип NATURPRO (джерело: assets-src/logos/naturpro-logo.jpg,
+// білий фон прибрано). Лише для світлого фону: «PRO» і листок чорні.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/naturpro.png';
 ---
-<span class="text-[22px] tracking-[0.02em]"><span class="font-normal text-green-logo">NATUR</span><span class="font-extrabold">PRO</span></span>
+<Image src={logo} alt="NATURPRO" height={88} densities={[1, 2]} loading="eager" decoding="async" class="block h-[36px] lg:h-[44px] w-auto" />

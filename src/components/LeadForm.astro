@@ -5,7 +5,7 @@ const field = 'flex flex-col gap-2 text-[12px] tracking-[0.16em] uppercase text-
 const input = 'min-h-[48px] bg-transparent border-0 border-b border-white/30 text-white text-[17px] normal-case tracking-normal p-0 rounded-none focus:border-lime focus:outline-none focus-visible:outline-2 focus-visible:outline-lime';
 const formats = [
   { value: 'drop', label: 'Дропшипінг', checked: true },
-  { value: 'opt', label: 'Опт' },
+  { value: 'opt', label: 'Гурт' },
   { value: 'undecided', label: 'Ще не визначився' },
 ];
 const hidden = ['intent', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'referrer', 'page_url', 'submitted_at'];
@@ -85,7 +85,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     if (el instanceof HTMLInputElement) el.value = value;
   }
 
-  // Кнопки «Отримати прайс», «Запитати оптові умови» тощо: позначка intent і, де треба, формат.
+  // Кнопки «Отримати прайс», «Запитати гуртові умови» тощо: позначка intent і, де треба, формат.
   document.querySelectorAll<HTMLElement>('a[href="#z"][data-intent]').forEach((a) =>
     a.addEventListener('click', () => {
       setField('intent', a.dataset.intent || '');
