@@ -1,11 +1,29 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Eyebrow from './Eyebrow.astro';
-import allBrands from '../assets/hero/all-brands.png';
+import heroWide from '../assets/hero/all-brands-wide.webp';
+import heroMobile from '../assets/hero/all-brands-mobile.webp';
+
+// Телефон: фото 4:3, від 640px: широке фото 3:1.
+// Якість вища за стандартну: джерела вже стиснуті (WebP), і повторне сильне стискання
+// розмиває дрібний текст на етикетках.
+const QUALITY = { avif: 80, webp: 90 } as const;
+const srcset = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
+  (await Promise.all(widths.map((w) => getImage({ src, width: w, format, quality: QUALITY[format] }))))
+    .map((r, i) => `${r.src} ${widths[i]}w`).join(', ');
+const wideW = [800, 1200, 1600, 2000];
+const mobW = [600, 900, 1200];
+const sources = {
+  wideAvif: await srcset(heroWide, wideW, 'avif'),
+  wideWebp: await srcset(heroWide, wideW, 'webp'),
+  mobAvif: await srcset(heroMobile, mobW, 'avif'),
+  mobWebp: await srcset(heroMobile, mobW, 'webp'),
+};
+const fallback = await getImage({ src: heroWide, width: 1200, format: 'webp', quality: QUALITY.webp });
 const stats = [
   { value: '0 ₴', label: 'на старт' },
   { value: 'до 16:00', label: 'відправка наступного дня' },
-  { value: 'кожні 2 год', label: 'оновлення цін і залишків' },
+  { value: 'кожні 2 год', label: 'оновлення залишків' },
   { value: 'щотижня', label: 'виплати партнерам' },
 ];
 ---
@@ -33,16 +51,22 @@ const stats = [
       </div>
     </div>
     <div class="mt-14 lg:mt-[80px] -mx-5 sm:mx-0 overflow-hidden">
-      <Picture
-        src={allBrands}
-        alt="Продукція шести брендів NATURPRO: EON, Hair Trend, TOY Professional, Resonne, Hair Trend Barber, BEAUTYDERM"
-        widths={[800, 1200, 1600, 2400]}
-        sizes="(min-width: 1280px) 1200px, 100vw"
-        formats={['avif', 'webp']}
-        loading="eager"
-        fetchpriority="high"
-        class="block h-[150px] sm:h-auto w-full object-cover object-center"
-      />
+      <picture>
+        <source media="(min-width: 640px)" type="image/avif" srcset={sources.wideAvif} sizes="(min-width: 1280px) 1200px, 100vw" />
+        <source media="(min-width: 640px)" type="image/webp" srcset={sources.wideWebp} sizes="(min-width: 1280px) 1200px, 100vw" />
+        <source type="image/avif" srcset={sources.mobAvif} sizes="100vw" />
+        <source type="image/webp" srcset={sources.mobWebp} sizes="100vw" />
+        <img
+          src={fallback.src}
+          width={heroWide.width}
+          height={heroWide.height}
+          alt="Продукція шести брендів NATURPRO: Resonne, TOY Professional, Hair Trend, EON, Hair Trend Barber, BEAUTYDERM"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="block w-full h-auto aspect-[4/3] sm:aspect-[3/1] object-cover"
+        />
+      </picture>
     </div>
     <dl class="grid grid-cols-2 lg:grid-cols-4 mt-12 lg:mt-[72px] border-t border-white/14">
       {stats.map((s) => (
